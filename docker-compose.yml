@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # PostgreSQL Database
   postgres:
@@ -22,6 +20,7 @@ services:
   # Zookeeper for Kafka
   zookeeper:
     image: confluentinc/cp-zookeeper:7.4.0
+    platform: linux/amd64
     container_name: cdc-zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
@@ -34,6 +33,7 @@ services:
   # Kafka Broker
   kafka:
     image: confluentinc/cp-kafka:7.4.0
+    platform: linux/amd64
     container_name: cdc-kafka
     depends_on:
       - zookeeper
@@ -54,9 +54,10 @@ services:
     networks:
       - cdc-network
 
-  # Schema Registry (Confluent - Default)
+  # Schema Registry
   schema-registry:
     image: confluentinc/cp-schema-registry:7.4.0
+    platform: linux/amd64
     container_name: cdc-schema-registry
     depends_on:
       - kafka
@@ -71,24 +72,10 @@ services:
     networks:
       - cdc-network
 
-  # Alternative: Apicurio Registry (uncomment to use instead)
-  # apicurio-registry:
-  #   image: apicurio/apicurio-registry-mem:2.4.14.Final
-  #   container_name: cdc-apicurio-registry
-  #   depends_on:
-  #     - kafka
-  #   ports:
-  #     - "8081:8080"
-  #   environment:
-  #     KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-  #     APPLICATION_ID: registry_id
-  #     APPLICATION_SERVER: localhost:9000
-  #   networks:
-  #     - cdc-network
-
   # Kafka Connect with Debezium
   kafka-connect:
     image: debezium/connect:2.4
+    platform: linux/amd64
     container_name: cdc-kafka-connect
     depends_on:
       - kafka
@@ -132,6 +119,7 @@ services:
   # Debezium UI
   debezium-ui:
     image: debezium/debezium-ui:2.4
+    platform: linux/amd64
     container_name: cdc-debezium-ui
     depends_on:
       - kafka-connect
@@ -145,6 +133,7 @@ services:
   # PostgreSQL Admin (pgAdmin)
   pgadmin:
     image: dpage/pgadmin4:latest
+    platform: linux/amd64
     container_name: cdc-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@admin.com

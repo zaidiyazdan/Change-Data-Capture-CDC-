@@ -2,7 +2,6 @@
 -- This script will run automatically when PostgreSQL starts for the first time
 -- Note: The database 'cdc_test' is already created by POSTGRES_DB environment variable
 
--- We're already connected to cdc_test database, so no need to create or connect
 
 -- Create sample tables
 CREATE TABLE customers (
